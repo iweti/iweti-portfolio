@@ -1,16 +1,55 @@
 import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { glob, type Loader } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-const blog = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/blog' }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    date: z.coerce.date(),
-    author: z.string(),
-    category: z.enum(['Guia', 'Atualidade']),
+const blogSchema = z.object({
+  title: z.string(),
+  description: z.string(),
+  date: z.coerce.date(),
+  author: z.string(),
+  category: z.enum(['Guia', 'Atualidade']),
+  revision: z.uuid().optional(),
+});
+
+const remoteBlogSchema = z.array(
+  blogSchema.extend({
+    slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    html: z.string(),
+    revision: z.uuid(),
   }),
+);
+
+function dashboardBlog(endpoint: string): Loader {
+  return {
+    name: 'iweti-dashboard-blog',
+    async load({ store, parseData }) {
+      const response = await fetch(endpoint, {
+        redirect: 'error',
+        signal: AbortSignal.timeout(15_000),
+      });
+      if (!response.ok)
+        throw new Error(`O dashboard respondeu HTTP ${response.status} ao carregar o blog.`);
+
+      const articles = remoteBlogSchema.parse(await response.json());
+      const entries = await Promise.all(
+        articles.map(async ({ slug, html, ...data }) => ({
+          id: slug,
+          data: await parseData({ id: slug, data }),
+          rendered: { html },
+        })),
+      );
+      store.clear();
+      for (const entry of entries) store.set(entry);
+    },
+  };
+}
+
+const dashboardEndpoint = import.meta.env.BLOG_CONTENT_URL;
+const blog = defineCollection({
+  loader: dashboardEndpoint
+    ? dashboardBlog(dashboardEndpoint)
+    : glob({ pattern: '*.md', base: './src/content/blog' }),
+  schema: blogSchema,
 });
 
 export const collections = { blog };

@@ -4,6 +4,7 @@ export interface ContactPayload {
   assunto: string;
   mensagem: string;
   recebernovidades: boolean;
+  id_envio?: string;
 }
 
 type NewsletterStatus = 'inscrito' | 'ja_inscrito' | 'nao_solicitada';
@@ -48,8 +49,11 @@ export async function sendContact(
     // A newsletter failure can happen after the contact was forwarded.
     if (
       isRecord(body) &&
-      body.contato === 'encaminhado' &&
-      (!response.ok || body.sucesso === false || body.newsletter === 'erro')
+      (body.contato === 'recebido' || body.contato === 'encaminhado') &&
+      (!response.ok ||
+        body.sucesso === false ||
+        body.newsletter === 'erro' ||
+        body.inscricao === 'erro')
     ) {
       return { kind: 'partial' };
     }
@@ -66,9 +70,8 @@ export async function sendContact(
         return { kind: 'error', message: unknownOutcome };
       }
 
-      return isNewsletterStatus(body.newsletter)
-        ? { kind: 'success', newsletter: body.newsletter }
-        : { kind: 'success' };
+      const newsletter = body.inscricao ?? body.newsletter;
+      return isNewsletterStatus(newsletter) ? { kind: 'success', newsletter } : { kind: 'success' };
     }
 
     if (response.status === 429) {
