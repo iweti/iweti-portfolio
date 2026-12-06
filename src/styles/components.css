@@ -73,21 +73,6 @@
   }
 }
 
-::view-transition-group(site-navigation) {
-  z-index: 1;
-  animation-duration: 0s;
-}
-
-::view-transition-old(site-navigation),
-::view-transition-new(site-navigation) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-::view-transition-old(site-navigation) {
-  visibility: hidden;
-}
-
 html[data-page-direction]::view-transition-old(root),
 html[data-page-direction]::view-transition-new(root) {
   animation-duration: 280ms;

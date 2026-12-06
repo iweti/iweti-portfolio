@@ -3,9 +3,6 @@ import { getLateralPageIndex, lateralPages } from '../data/navigation';
 import { onPageLoad } from '../lib/page-lifecycle';
 
 onPageLoad((signal) => {
-  const menuButton = document.querySelector<HTMLButtonElement>('.menu-toggle');
-  const menu = document.querySelector<HTMLElement>('.nav-links');
-
   const mobile = window.matchMedia('(max-width: 961px) and (pointer: coarse)');
   let swipe: { x: number; y: number; time: number; id: number } | undefined;
 
@@ -14,7 +11,6 @@ onPageLoad((signal) => {
     (event) => {
       swipe = undefined;
       if (!mobile.matches || event.touches.length !== 1) return;
-      if (menuButton?.getAttribute('aria-expanded') === 'true') return;
       const target = event.target;
       if (!(target instanceof Element)) return;
       if (
@@ -83,32 +79,4 @@ onPageLoad((signal) => {
     },
     { passive: true, signal },
   );
-
-  if (menuButton && menu) {
-    const closeMenu = () => {
-      menu.classList.remove('open');
-      menuButton.setAttribute('aria-expanded', 'false');
-    };
-
-    menuButton.addEventListener(
-      'click',
-      () => {
-        const isOpen = menu.classList.toggle('open');
-        menuButton.setAttribute('aria-expanded', String(isOpen));
-      },
-      { signal },
-    );
-
-    menu
-      .querySelectorAll('a')
-      .forEach((link) => link.addEventListener('click', closeMenu, { signal }));
-
-    document.addEventListener(
-      'keydown',
-      (event) => {
-        if (event.key === 'Escape') closeMenu();
-      },
-      { signal },
-    );
-  }
 });

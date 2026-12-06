@@ -1,7 +1,6 @@
 interface PageLink {
   href: string;
   label: string;
-  menu?: boolean;
   lateral?: boolean;
   footerExplore?: true | string;
   prefetch?: 'false';
@@ -9,23 +8,21 @@ interface PageLink {
 
 export const sitePages = {
   home: { href: '/', label: 'Início', lateral: true, footerExplore: true },
-  about: { href: '/about', label: 'Quem somos', menu: true, lateral: true, footerExplore: true },
+  about: { href: '/about', label: 'Quem somos', lateral: true, footerExplore: true },
   portifolios: {
     href: '/portifolios',
     label: 'Projetos',
-    menu: true,
     lateral: true,
     footerExplore: 'Nossos projetos',
   },
   blog: {
     href: '/blog',
     label: 'Blog',
-    menu: true,
     lateral: true,
     footerExplore: true,
     prefetch: 'false',
   },
-  contact: { href: '/contact', label: 'Fale conosco', menu: true, lateral: true },
+  contact: { href: '/contact', label: 'Fale conosco', lateral: true },
   privacy: { href: '/privacy', label: 'Política de Privacidade' },
 } as const satisfies Record<string, PageLink>;
 

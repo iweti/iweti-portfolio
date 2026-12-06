@@ -18,17 +18,12 @@
 
 @layer base {
   html {
-    --site-header-height: 5.5rem;
     --iweti-background: url('/assets/images/hero-background-1600.webp');
     @apply scroll-smooth motion-reduce:scroll-auto;
-    scroll-padding-top: var(--site-header-height);
     scrollbar-gutter: stable;
     line-height: normal;
     @media (max-width: 767px) {
       --iweti-background: url('/assets/images/hero-background-900.webp');
-    }
-    @media (min-width: 962px) {
-      --site-header-height: 6.5rem;
     }
   }
 

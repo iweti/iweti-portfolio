@@ -13,17 +13,12 @@ import TestimonialsSection from '../components/home/TestimonialsSection.astro';
   title="IwetI | Tecnologia sem limites"
   description="IwetI - tecnologia, ideias e resultados sem limites."
 >
-  <div
-    class="home-hero relative pt-(--site-header-height) min-h-170 overflow-hidden max-[901px]:min-h-0"
-    id="home"
-  >
+  <div class="home-hero relative min-h-170 overflow-hidden max-[901px]:min-h-0" id="home">
     <Hero />
   </div>
-  <main>
-    <div class="home-projects-services section-divider">
-      <PortfolioSection />
-      <Services />
-    </div>
+  <main class="home-sections">
+    <PortfolioSection />
+    <Services />
     <AboutSection />
     <TestimonialsSection />
   </main>
@@ -35,6 +30,7 @@ import TestimonialsSection from '../components/home/TestimonialsSection.astro';
   @layer utilities {
     .home-hero {
       background:
+        linear-gradient(180deg, transparent 65%, var(--color-ink)),
         linear-gradient(90deg, rgb(1 7 18 / 34%) 0%, rgb(1 7 18 / 12%) 52%, rgb(1 7 18 / 8%) 100%),
         linear-gradient(
           180deg,
@@ -45,16 +41,15 @@ import TestimonialsSection from '../components/home/TestimonialsSection.astro';
         var(--iweti-background) center bottom/cover no-repeat;
     }
 
-    .home-projects-services {
+    .home-sections {
       background:
-        radial-gradient(ellipse 45rem 36rem at 82% 24%, rgb(0 141 255 / 10%), transparent),
-        radial-gradient(ellipse 40rem 32rem at 18% 78%, rgb(0 141 255 / 8%), transparent),
+        radial-gradient(ellipse 64% 22% at 80% 22%, rgb(0 141 255 / 6%), transparent),
+        radial-gradient(ellipse 68% 30% at 16% 63%, rgb(0 141 255 / 4%), transparent),
         var(--color-ink);
     }
+  }
 
-    .home-projects-services > :global(.home-projects),
-    .home-projects-services > :global(.services) {
-      background: transparent;
-    }
+  .home-sections > :global(section) {
+    background: transparent;
   }
 </style>
