@@ -8,12 +8,12 @@ interface PageLink {
 
 export const sitePages = {
   home: { href: '/', label: 'Início', lateral: true, footerExplore: true },
-  about: { href: '/about', label: 'Quem somos', lateral: true, footerExplore: true },
+  about: { href: '/#quem-somos', label: 'Quem somos', footerExplore: true },
   portifolios: {
     href: '/portifolios',
-    label: 'Projetos',
+    label: 'Soluções',
     lateral: true,
-    footerExplore: 'Nossos projetos',
+    footerExplore: true,
   },
   blog: {
     href: '/blog',

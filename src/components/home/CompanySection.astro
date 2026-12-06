@@ -1,0 +1,39 @@
+---
+import ParticipantsSection from '../about/ParticipantsSection.astro';
+---
+
+<section
+  class="about-page py-12 text-center md:py-20"
+  id="quem-somos"
+  aria-labelledby="company-title"
+>
+  <div class="shell grid gap-16 md:gap-12">
+    <header class="about-page-copy mx-auto max-w-216 reveal">
+      <div class="section-heading">
+        <h2 id="company-title" class="company-title">
+          <span class="text-cyan">Tecnologia que conecta</span>
+        </h2>
+      </div>
+      <p>
+        Desenvolvemos sites, sistemas e soluções digitais, unindo estratégia, criatividade e
+        tecnologia para transformar ideias em experiências que geram resultados.
+      </p>
+    </header>
+
+    <ParticipantsSection />
+  </div>
+</section>
+
+<style>
+  @reference '../../styles/styles.css';
+
+  @layer utilities {
+    .section-heading .company-title {
+      @apply text-[clamp(2.5rem,5vw,3.5rem)];
+    }
+
+    .about-page-copy > p:not(.eyebrow) {
+      @apply mx-auto mt-4 max-w-180 text-[0.95rem] leading-[1.7] text-muted;
+    }
+  }
+</style>

@@ -32,13 +32,12 @@
   }
 
   .contact-intro h1,
-  .about-page-copy h1,
   .privacy-content h1 {
     @apply text-[clamp(2.25rem,5vw,3.5rem)] leading-none font-bold tracking-[-0.055em];
   }
 
-  .about-purpose h2,
-  .about-identity-heading h2 {
+  .about-purpose h3,
+  .about-identity-heading h3 {
     @apply text-[clamp(1.5rem,3vw,2rem)] leading-[1.2] font-bold tracking-[-0.04em] text-white;
   }
 

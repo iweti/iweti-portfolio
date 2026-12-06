@@ -28,6 +28,7 @@ onPageLoad(() => {
     ) {
       let emailSending = false;
       let emailForwarded = false;
+      let submission: { content: string; id: string } | undefined;
 
       const showFeedback = (text: string, state: 'success' | 'partial' | 'error') => {
         feedback.textContent = text;
@@ -87,6 +88,12 @@ onPageLoad(() => {
           recebernovidades: newsletter.checked,
         };
 
+        const content = JSON.stringify(payload);
+        if (!submission || submission.content !== content) {
+          submission = { content, id: crypto.randomUUID() };
+        }
+        payload.id_envio = submission.id;
+
         emailSending = true;
         updateButtons();
         emailLabel.textContent = 'Enviando…';
@@ -113,6 +120,7 @@ onPageLoad(() => {
               `Sua mensagem foi enviada com sucesso à equipe da IWETI.${result.newsletter ? newsletterMessages[result.newsletter] : ''}`,
               'success',
             );
+            submission = undefined;
             form.reset();
           } else if (result.kind === 'partial') {
             emailForwarded = true;

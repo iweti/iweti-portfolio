@@ -51,10 +51,10 @@ test('swipes advance and return through adjacent pages', () => {
   const app = setup();
   app.gesture(280, 100);
   app.gesture(100, 280);
-  assert.deepEqual(app.destinations, ['/blog', '/about']);
+  assert.deepEqual(app.destinations, ['/blog', '/']);
 });
 
-test('blog swipes connect projects and contact, including URLs with a trailing slash', () => {
+test('blog swipes connect solutions and contact, including URLs with a trailing slash', () => {
   const app = setup('/blog/');
   app.gesture(280, 100);
   app.gesture(100, 280);
