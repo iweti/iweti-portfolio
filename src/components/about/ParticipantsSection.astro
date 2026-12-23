@@ -4,16 +4,7 @@ import { participants } from '../../data/participants';
 const profiles = participants.length > 0 ? participants : [null, null, null];
 ---
 
-<section id="pessoas" aria-labelledby="participants-title">
-  <div class="about-identity-heading mb-8 max-w-3xl reveal">
-    <p class="eyebrow">QUEM FAZ PARTE DESSA HISTÓRIA</p>
-    <h2 id="participants-title">Construímos juntos</h2>
-    <p>
-      Cada ideia, colaboração e entrega carrega a contribuição de pessoas que ajudam a construir a
-      IWETI.
-    </p>
-  </div>
-
+<section id="pessoas" aria-label="Pessoas">
   <ul class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-6 p-0">
     {profiles.map((person) => (
       <li class="reveal min-w-0 overflow-hidden rounded-2xl border border-border bg-card">
@@ -54,19 +45,9 @@ const profiles = participants.length > 0 ? participants : [null, null, null];
               </svg>
             )}
           </div>
-          <div class="p-6">
-            {!person && (
-              <p class="mb-3 text-xs font-bold tracking-[0.15em] text-heading-accent">
-                ESPAÇO RESERVADO
-              </p>
-            )}
+          <div class="p-6 text-center">
             <h3 class="text-xl font-bold text-text-primary">{person?.name ?? 'Nome da pessoa'}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted">
-              {person?.contribution ?? 'Contribuição no projeto'}
-            </p>
-            {person?.description && (
-              <p class="mt-4 text-sm leading-relaxed text-muted">{person.description}</p>
-            )}
+            {person && <p class="mt-2 text-sm leading-relaxed text-muted">{person.role}</p>}
           </div>
         </article>
       </li>

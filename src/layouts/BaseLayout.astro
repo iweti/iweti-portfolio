@@ -1,15 +1,15 @@
 ---
 import '../styles/styles.css';
 import type { ComponentProps } from 'astro/types';
-import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import type { SitePageId } from '../data/navigation';
 import { ClientRouter } from 'astro:transitions';
 
 interface Props {
   title: string;
   description: string;
   home?: boolean;
-  currentPage?: ComponentProps<typeof SiteHeader>['currentPage'];
+  currentPage?: Exclude<SitePageId, 'home'>;
   footer?: Omit<ComponentProps<typeof SiteFooter>, 'home' | 'currentPage'>;
 }
 
@@ -33,15 +33,12 @@ const { title, description, home = false, currentPage, footer = {} } = Astro.pro
     />
   </head>
   <body>
-    <SiteHeader home={home} currentPage={currentPage} />
-    <div class:list={['page-content', { 'pt-(--site-header-height)': !home }]}>
-      <slot />
-      <SiteFooter
-        {...footer}
-        home={home}
-        currentPage={currentPage === 'privacy' ? 'privacy' : undefined}
-      />
-    </div>
+    <slot />
+    <SiteFooter
+      {...footer}
+      home={home}
+      currentPage={currentPage === 'privacy' ? 'privacy' : undefined}
+    />
     <script>
       import '../scripts/page-transitions';
       import '../scripts/navigation';
