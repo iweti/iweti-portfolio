@@ -7,7 +7,7 @@ interface Props {
 const { name, quote } = Astro.props;
 ---
 
-<figure class="quote reveal rounded-xl border border-cyan/25 p-4">
+<figure class="quote glass-card reveal p-4">
   <figcaption>
     <b>{name}</b>
   </figcaption>
@@ -19,16 +19,13 @@ const { name, quote } = Astro.props;
 
   @layer utilities {
     .quote {
-      background: var(--color-card);
       transition:
         border-color 180ms ease,
-        box-shadow 180ms ease,
         transform 180ms ease;
     }
 
     .quote:hover {
       @apply border-cyan/35;
-      box-shadow: 0 12px 30px rgb(0 0 0 / 18%);
       @apply transform-[translateY(-3px)];
     }
 
