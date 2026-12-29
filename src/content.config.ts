@@ -48,10 +48,10 @@ function dashboardBlog(endpoint: string): Loader {
   };
 }
 
-const dashboardEndpoint = import.meta.env.BLOG_CONTENT_URL;
+const nexusOrigin = import.meta.env.BLOG_CONTENT_URL?.trim();
 const blog = defineCollection({
-  loader: dashboardEndpoint
-    ? dashboardBlog(dashboardEndpoint)
+  loader: nexusOrigin
+    ? dashboardBlog(new URL('/api/blog', nexusOrigin).href)
     : glob({ pattern: '*.md', base: './src/content/blog' }),
   schema: blogSchema,
 });
