@@ -1,3 +1,80 @@
+@layer components {
+  .glass-card {
+    --color-muted: #c3d5e9;
+    position: relative;
+    isolation: isolate;
+    border: 1px solid rgb(214 241 255 / 18%);
+    border-radius: 1.6rem;
+    background: var(--color-card);
+    box-shadow: 0 14px 30px -12px rgb(0 3 18 / 55%);
+  }
+
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .glass-card {
+      background:
+        radial-gradient(
+          circle 10rem at var(--glass-light, -10rem -10rem),
+          rgb(198 246 255 / 6%),
+          transparent
+        ),
+        radial-gradient(ellipse 85% 50% at 8% 0%, rgb(223 247 255 / 9%), transparent),
+        linear-gradient(135deg, rgb(141 212 255 / 6%), transparent 48%, rgb(76 211 255 / 4%)),
+        var(--glass-tint, rgb(1 12 32 / 38%));
+      -webkit-backdrop-filter: blur(9px) saturate(140%);
+      backdrop-filter: blur(9px) saturate(140%);
+      box-shadow:
+        inset 0 2px 3px rgb(239 252 255 / 16%),
+        inset 2px 0 5px rgb(185 226 255 / 9%),
+        inset 0 -2px 3px rgb(134 225 255 / 12%),
+        inset 0 0 18px rgb(184 227 255 / 5%),
+        0 2px 5px rgb(0 5 20 / 24%),
+        0 18px 36px -12px rgb(0 3 18 / 52%);
+    }
+
+    /* Keep the brightest reflections on the rim, clear of the content. */
+    @supports (mask-composite: exclude) {
+      .glass-card::before {
+        content: '';
+        position: absolute;
+        inset: -1px;
+        border-radius: inherit;
+        padding: 1.5px;
+        pointer-events: none;
+        opacity: 0.62;
+        background:
+          radial-gradient(circle 9rem at var(--glass-light, -10rem -10rem), white, transparent),
+          radial-gradient(ellipse at top left, white, transparent 38%),
+          radial-gradient(ellipse at bottom right, #b6f5ff, transparent 36%),
+          linear-gradient(145deg, transparent 33%, rgb(195 240 255 / 30%), transparent 65%);
+        mask:
+          linear-gradient(#000 0 0) content-box,
+          linear-gradient(#000 0 0);
+        mask-composite: exclude;
+      }
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .glass-card {
+      background: var(--color-card);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  /* The project cover clips the outside corners of the caption. */
+  .glass-caption {
+    --glass-tint: rgb(1 9 31 / 78%);
+    border-radius: 0;
+    border-width: 1px 0 0;
+    box-shadow: inset 0 1px 2px rgb(239 252 255 / 8%);
+  }
+
+  .glass-caption::before {
+    content: none;
+  }
+}
+
 /* Contextual selectors share the utilities layer so their original specificity
    continues to override component defaults. Keep layout utilities in the markup;
    use this file for shared states, descendant styles and decorative effects. */
@@ -16,16 +93,7 @@
     @apply max-w-80 text-[1rem] leading-[1.65] text-muted;
   }
 
-  .services,
-  .testimonials {
-    background:
-      radial-gradient(ellipse at 14% 18%, rgb(0 141 255 / 5%), transparent 27rem),
-      radial-gradient(ellipse at 86% 82%, rgb(0 216 255 / 3%), transparent 23rem),
-      var(--color-surface);
-  }
-
-  .about-page,
-  .blog-page,
+  main.blog-page,
   .privacy-page {
     background:
       radial-gradient(ellipse at 82% 12%, rgb(0 141 255 / 10%), transparent 26rem), var(--color-ink);

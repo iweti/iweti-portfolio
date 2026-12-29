@@ -7,10 +7,10 @@ const profiles = participants.length > 0 ? participants : [null, null, null];
 <section id="pessoas" aria-label="Pessoas">
   <ul class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-6 p-0">
     {profiles.map((person) => (
-      <li class="reveal min-w-0 overflow-hidden rounded-2xl border border-border bg-card">
+      <li class="glass-card reveal min-w-0 overflow-hidden">
         <article class="h-full">
           <div
-            class="flex aspect-4/3 items-center justify-center border-b border-border bg-linear-to-br from-blue/15 to-card"
+            class="flex aspect-4/3 items-center justify-center border-b border-border"
             aria-hidden="true"
           >
             {person?.photo ? (

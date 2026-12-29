@@ -67,7 +67,7 @@ const testimonials = [
           aria-hidden={duplicate ? 'true' : undefined}
         >
           {testimonials.map((testimonial) => (
-            <figure class="contact-testimonial flex w-[clamp(17rem,28vw,23rem)] shrink-0 cursor-grab select-none flex-col rounded-2xl border border-cyan/25 p-6 group-data-[paused=true]/carousel:cursor-grabbing">
+            <figure class="contact-testimonial glass-card flex w-[clamp(17rem,28vw,23rem)] shrink-0 cursor-grab select-none flex-col p-6 group-data-[paused=true]/carousel:cursor-grabbing">
               <figcaption>
                 <span
                   class="contact-testimonial-avatar grid h-10 w-10 shrink-0 place-items-center rounded-full border border-cyan/25 text-[0.7rem] text-heading-accent"
@@ -126,10 +126,6 @@ const testimonials = [
   @reference '../../styles/styles.css';
 
   @layer utilities {
-    .contact-testimonials {
-      background: radial-gradient(ellipse at 70% 0, rgb(0 141 255 / 10%), transparent 70%);
-    }
-
     .contact-testimonials-heading > div {
       @apply col-2;
     }
@@ -145,14 +141,6 @@ const testimonials = [
     .contact-testimonials-track {
       width: max-content;
       animation: contact-testimonials-scroll 65s linear infinite;
-    }
-
-    .contact-testimonial {
-      background: linear-gradient(
-        145deg,
-        color-mix(in srgb, var(--color-cyan) 8%, var(--color-card)),
-        var(--color-card)
-      );
     }
 
     .contact-testimonial blockquote {
