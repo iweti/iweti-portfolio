@@ -1,4 +1,5 @@
 ---
+import SectionLinks from '../SectionLinks.astro';
 import { sitePages } from '../../data/navigation';
 
 const headlineWords = ['experiências', 'digitais'];
@@ -6,7 +7,7 @@ const headlineWords = ['experiências', 'digitais'];
 
 <section class="hero relative z-1 shell flex min-h-160 items-center pt-8 max-md:grid max-md:min-h-0 max-md:gap-8 md:max-[901px]:grid md:max-[901px]:min-h-0 md:max-[901px]:gap-8">
   <div class="hero-copy relative z-20 max-w-[56%] reveal pt-8 pb-16 max-md:max-w-none max-md:p-0 min-[901px]:max-[1025px]:w-[55%] md:max-[1025px]:max-w-[55%] md:max-[901px]:max-w-152 md:max-[901px]:p-0">
-    <p class="eyebrow">DESENVOLVIMENTO SOB MEDIDA</p>
+    <SectionLinks currentPage="home" />
 
     <h1>
       Transformamos
