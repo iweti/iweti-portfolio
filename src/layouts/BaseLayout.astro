@@ -1,6 +1,7 @@
 ---
 import '../styles/styles.css';
 import type { ComponentProps } from 'astro/types';
+import FloatingMenu from '../components/FloatingMenu.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import type { SitePageId } from '../data/navigation';
 import { ClientRouter } from 'astro:transitions';
@@ -33,11 +34,12 @@ const { title, description, home = false, currentPage, footer = {} } = Astro.pro
     />
   </head>
   <body>
+    <FloatingMenu currentPage={currentPage ?? 'home'} />
     <slot />
     <SiteFooter
       {...footer}
       home={home}
-      currentPage={currentPage === 'privacy' ? 'privacy' : undefined}
+      currentPage={currentPage ?? 'home'}
     />
     <script>
       import '../scripts/page-transitions';

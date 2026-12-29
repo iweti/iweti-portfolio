@@ -140,7 +140,7 @@ const projectMarks: Record<string, string> = {
     }
 
     .project-pillar {
-      background: linear-gradient(155deg, #263d53, #07152b 75%);
+      background: linear-gradient(155deg, var(--color-card), var(--color-ink) 75%);
       transition:
         flex-grow 600ms cubic-bezier(0.22, 1, 0.36, 1),
         border-color 350ms ease;
@@ -313,7 +313,7 @@ const projectMarks: Record<string, string> = {
 
 
     @media (min-width: 768px) {
-      .project-pillar.is-active { background: #07152b; }
+      .project-pillar.is-active { background: var(--color-card); }
       .project-pillar.is-active::after { background: none; }
       .project-pillar.is-active .project-pillar-cover {
         height: 61%;

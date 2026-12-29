@@ -1,4 +1,5 @@
 ---
+import SectionLinks from '../components/SectionLinks.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
@@ -10,6 +11,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <main>
     <section class="privacy-page section-divider min-h-[calc(100vh-12rem)] py-20">
       <article class="privacy-content shell">
+        <SectionLinks currentPage="privacy" />
         <p class="eyebrow">PRIVACIDADE E PROTEÇÃO DE DADOS</p>
         <h1>Política de Privacidade</h1>
         <p class="privacy-document-link mt-6 text-[0.95rem] leading-[1.7] text-muted">

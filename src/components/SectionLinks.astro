@@ -1,0 +1,32 @@
+---
+import { sitePages, type SitePageId } from '../data/navigation';
+interface Props {
+  currentPage: SitePageId;
+}
+const { currentPage } = Astro.props;
+const sectionLinks = [
+  { id: 'home', label: 'Home' },
+  { id: 'portifolios', label: 'Projetos' },
+  { id: 'blog', label: 'Blog' },
+  { id: 'contact', label: 'Contato' },
+  ...(currentPage === 'privacy' ? [{ id: 'privacy', label: 'Privacidade' } as const] : []),
+] as const;
+---
+
+<nav
+  aria-label="Seções do site"
+  class="mb-4 flex flex-wrap items-baseline gap-x-1.5 text-sm text-muted"
+>
+  {sectionLinks.map(({ id, label }, index) => (
+    <>
+      {index > 0 && <span aria-hidden="true">&gt;</span>}
+      <a
+        class="hover:underline aria-[current]:font-bold aria-[current]:text-cyan"
+        href={sitePages[id].href}
+        aria-current={currentPage === id ? 'location' : undefined}
+      >
+        {label}
+      </a>
+    </>
+  ))}
+</nav>

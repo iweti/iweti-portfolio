@@ -1,4 +1,5 @@
 ---
+import SectionLinks from '../components/SectionLinks.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactForm from '../components/contact/ContactForm.astro';
 import ContactTestimonials from '../components/contact/ContactTestimonials.astro';
@@ -6,7 +7,6 @@ import ContactTestimonials from '../components/contact/ContactTestimonials.astro
 
 <BaseLayout
   currentPage="contact"
-  footer={{ showCta: false, ctaHref: 'mailto:contato@iweti.com' }}
   title="Contato | IwetI"
   description="Entre em contato com a IwetI para conversar sobre seu próximo projeto."
 >
@@ -14,6 +14,7 @@ import ContactTestimonials from '../components/contact/ContactTestimonials.astro
     <section class="contact-page min-h-[calc(100vh-12rem)] py-20">
       <div class="contact-layout shell grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:items-start md:gap-12">
         <div class="contact-intro reveal">
+          <SectionLinks currentPage="contact" />
           <p class="eyebrow">FALE COM A IWETI</p>
           <h1>Vamos conversar sobre o seu projeto?</h1>
           <p class="contact-description mt-4 max-w-120 text-[0.95rem] leading-[1.7] text-muted">
@@ -34,12 +35,18 @@ import ContactTestimonials from '../components/contact/ContactTestimonials.astro
   @layer utilities {
     .contact-main {
       background:
-        radial-gradient(ellipse 38rem 32rem at 82% 12%, rgb(0 141 255 / 10%), transparent),
         radial-gradient(ellipse 48rem 30rem at 65% 78%, rgb(0 141 255 / 8%), transparent),
         var(--color-ink);
     }
 
-    .contact-main > .contact-page,
+    .contact-page {
+      background:
+        linear-gradient(to top, var(--color-ink), transparent 24%),
+        linear-gradient(105deg, rgb(1 9 31 / 90%), rgb(1 9 31 / 65%) 43%, rgb(1 9 31 / 24%)),
+        var(--iweti-background) center / cover no-repeat,
+        var(--color-ink);
+    }
+
     .contact-main > :global(.contact-testimonials) {
       background: transparent;
     }

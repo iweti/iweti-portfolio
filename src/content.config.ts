@@ -21,11 +21,15 @@ const remoteBlogSchema = z.array(
 
 function dashboardBlog(endpoint: string): Loader {
   return {
-    name: 'iweti-dashboard-blog',
+    name: 'nexus-blog',
     async load({ store, parseData }) {
+      const automationSecret = import.meta.env.BLOG_CONTENT_AUTOMATION_SECRET;
       const response = await fetch(endpoint, {
         redirect: 'error',
         signal: AbortSignal.timeout(15_000),
+        headers: automationSecret
+          ? { 'x-vercel-protection-bypass': automationSecret }
+          : undefined,
       });
       if (!response.ok)
         throw new Error(`O dashboard respondeu HTTP ${response.status} ao carregar o blog.`);
@@ -44,10 +48,10 @@ function dashboardBlog(endpoint: string): Loader {
   };
 }
 
-const dashboardEndpoint = import.meta.env.BLOG_CONTENT_URL;
+const nexusOrigin = import.meta.env.BLOG_CONTENT_URL?.trim();
 const blog = defineCollection({
-  loader: dashboardEndpoint
-    ? dashboardBlog(dashboardEndpoint)
+  loader: nexusOrigin
+    ? dashboardBlog(new URL('/api/blog', nexusOrigin).href)
     : glob({ pattern: '*.md', base: './src/content/blog' }),
   schema: blogSchema,
 });
