@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactForm from '../components/contact/ContactForm.astro';
-import ContactTestimonials from '../components/contact/ContactTestimonials.astro';
 ---
 
 <BaseLayout
@@ -23,7 +22,6 @@ import ContactTestimonials from '../components/contact/ContactTestimonials.astro
         <ContactForm />
       </div>
     </section>
-    <ContactTestimonials />
   </main>
 </BaseLayout>
 
@@ -43,10 +41,6 @@ import ContactTestimonials from '../components/contact/ContactTestimonials.astro
         linear-gradient(105deg, rgb(1 9 31 / 90%), rgb(1 9 31 / 65%) 43%, rgb(1 9 31 / 24%)),
         var(--iweti-background) center / cover no-repeat,
         var(--color-ink);
-    }
-
-    .contact-main > :global(.contact-testimonials) {
-      background: transparent;
     }
 
     .contact-mascot {
