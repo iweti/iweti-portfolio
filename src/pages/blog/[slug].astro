@@ -1,5 +1,4 @@
 ---
-import SectionLinks from '../../components/SectionLinks.astro';
 import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
 import { sitePages } from '../../data/navigation';
@@ -17,10 +16,9 @@ const { title, description, date, author, category } = post.data;
 ---
 
 <BaseLayout currentPage="blog" title={`${title} | IwetI`} {description}>
-  <main class="blog-page py-20">
+  <main class="blog-page pt-32 pb-20">
     <article class="shell">
       <div class="mx-auto max-w-160">
-        <SectionLinks currentPage="blog" />
         <a
           href={sitePages.blog.href}
           class="underline underline-offset-4"

@@ -2,6 +2,7 @@
 import '../styles/styles.css';
 import type { ComponentProps } from 'astro/types';
 import FloatingMenu from '../components/FloatingMenu.astro';
+import SectionLinks from '../components/SectionLinks.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import type { SitePageId } from '../data/navigation';
 import { ClientRouter } from 'astro:transitions';
@@ -35,6 +36,9 @@ const { title, description, home = false, currentPage, footer = {} } = Astro.pro
   </head>
   <body>
     <FloatingMenu currentPage={currentPage ?? 'home'} />
+    <div class="shell pointer-events-none absolute inset-x-0 top-20 z-30">
+      <SectionLinks currentPage={currentPage ?? 'home'} />
+    </div>
     <slot />
     <SiteFooter
       {...footer}
