@@ -29,16 +29,17 @@ function swap(from, to) {
 }
 
 test('uses the configured navigation order without reading the page indicator', () => {
-  assert.equal(swap('/', '/about'), 'forward');
+  assert.equal(swap('/', '/portifolios'), 'forward');
   assert.equal(swap('/', '/contact'), 'forward');
   assert.equal(swap('/contact', '/'), 'backward');
   assert.equal(swap('/portifolios', '/blog/'), 'forward');
-  assert.equal(swap('/blog', '/about'), 'backward');
-  assert.equal(swap('/about/', '/#portfolio'), 'backward');
+  assert.equal(swap('/blog', '/portifolios'), 'backward');
+  assert.equal(swap('/portifolios/', '/#quem-somos'), 'backward');
 });
 
 test('leaves anchor changes and routes outside lateral navigation to Astro', () => {
   assert.equal(swap('/', '/#solucoes'), undefined);
+  assert.equal(swap('/', '/#quem-somos'), undefined);
   assert.equal(swap('/blog/', '/blog/post'), undefined);
   assert.equal(swap('/privacy', '/contact'), undefined);
 });

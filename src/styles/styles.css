@@ -9,8 +9,8 @@
   --color-heading-accent: var(--color-cyan);
   --color-text-primary: #f3f6fc;
   --color-muted: #9db4d1;
-  --color-surface: #020d24;
-  --color-card: #061229;
+  --color-surface: #173454;
+  --color-card: var(--color-surface);
   --color-border: rgb(157 180 209 / 16%);
   --font-sans:
     'Manrope', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -18,22 +18,17 @@
 
 @layer base {
   html {
-    --site-header-height: 5.5rem;
     --iweti-background: url('/assets/images/hero-background-1600.webp');
     @apply scroll-smooth motion-reduce:scroll-auto;
-    scroll-padding-top: var(--site-header-height);
     scrollbar-gutter: stable;
     line-height: normal;
     @media (max-width: 767px) {
       --iweti-background: url('/assets/images/hero-background-900.webp');
     }
-    @media (min-width: 962px) {
-      --site-header-height: 6.5rem;
-    }
   }
 
   body {
-    @apply min-w-0 bg-ink font-sans text-white antialiased;
+    @apply min-w-0 bg-ink font-sans text-text-primary antialiased;
   }
 
   /* Preserve the typography, native lists and dialogs used by the original site. */
@@ -103,18 +98,23 @@
 }
 
 @utility portfolio-background {
-  --mountain-height: clamp(42rem, 70vw, 65rem);
-  background:
-    linear-gradient(
-        to bottom,
-        rgb(1 9 31 / 72%),
-        rgb(1 9 31 / 42%) calc(var(--mountain-height) * 0.5),
-        var(--color-ink) var(--mountain-height)
-      )
-      center var(--portfolio-background-offset, 0px) / 100% var(--mountain-height) no-repeat,
-    var(--iweti-background) center var(--portfolio-background-offset, 0px) / auto
-      var(--mountain-height) no-repeat,
-    var(--color-ink);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background-color: var(--color-ink);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: max(100svh, 56.25vw);
+    z-index: -1;
+    pointer-events: none;
+    transform: translateY(var(--portfolio-background-offset, 0px));
+    background:
+      linear-gradient(to bottom, rgb(1 9 31 / 56%), rgb(1 9 31 / 22%) 65%, var(--color-ink)),
+      url('/assets/images/hero-background.jpg') center bottom / cover no-repeat;
+  }
 }
 
 @utility eyebrow {
@@ -139,9 +139,9 @@
 }
 
 @utility btn-primary {
-  @apply border border-cyan/40 bg-[#061a2e] text-cyan;
-  &:hover {
-    @apply border-cyan bg-[#0a2942];
+  @apply border border-transparent bg-action text-ink;
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    @apply bg-action-hover;
   }
 }
 

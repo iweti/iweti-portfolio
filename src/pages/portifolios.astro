@@ -2,12 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PortfolioShowcase from '../components/portfolio/PortfolioShowcase.astro';
 import ExternalSiteDialog from '../components/portfolio/ExternalSiteDialog.astro';
+import { sitePages } from '../data/navigation';
 ---
 
 <BaseLayout
   currentPage="portifolios"
   footer={{ contactAnchor: true }}
-  title="Projetos | IwetI"
+  title={`${sitePages.portifolios.label} | IwetI`}
   description="Conheça projetos de sites e soluções digitais desenvolvidos pela IwetI."
 >
   <main>
