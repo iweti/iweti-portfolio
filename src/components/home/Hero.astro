@@ -1,14 +1,11 @@
 ---
-import SectionLinks from '../SectionLinks.astro';
 import { sitePages } from '../../data/navigation';
 
 const headlineWords = ['experiências', 'digitais'];
 ---
 
-<section class="hero relative z-1 shell flex min-h-160 items-center pt-8 max-md:grid max-md:min-h-0 max-md:gap-8 md:max-[901px]:grid md:max-[901px]:min-h-0 md:max-[901px]:gap-8">
+<section class="hero relative z-1 shell flex min-h-160 items-center pt-32 max-md:grid max-md:min-h-0 max-md:gap-8 md:max-[901px]:grid md:max-[901px]:min-h-0 md:max-[901px]:gap-8">
   <div class="hero-copy relative z-20 max-w-[56%] reveal pt-8 pb-16 max-md:max-w-none max-md:p-0 min-[901px]:max-[1025px]:w-[55%] md:max-[1025px]:max-w-[55%] md:max-[901px]:max-w-152 md:max-[901px]:p-0">
-    <SectionLinks currentPage="home" />
-
     <h1>
       Transformamos
       <br />
@@ -165,20 +162,12 @@ const headlineWords = ['experiências', 'digitais'];
     }
 
     @media (min-width: 768px) and (max-width: 900px) {
-      .hero {
-        padding-block: 3rem 0;
-      }
-
       .hero h1 {
         @apply text-[clamp(2.75rem,5vw,3.5rem)] tracking-[-0.045em];
       }
     }
 
     @media (max-width: 767px) {
-      .hero {
-        padding-block: 3rem 0;
-      }
-
       .hero h1 {
         @apply text-[clamp(2.35rem,10vw,2.8rem)] tracking-[-0.045em];
       }

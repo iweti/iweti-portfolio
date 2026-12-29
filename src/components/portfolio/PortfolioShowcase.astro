@@ -1,5 +1,4 @@
 ---
-import SectionLinks from '../SectionLinks.astro';
 import { projects } from '../../data/projects';
 
 interface Props {
@@ -13,12 +12,11 @@ const Heading = standalone ? 'h1' : 'h2';
 <section
   class:list={[
     'project-showcase w-full p-[clamp(3rem,6vw,5rem)_max(1rem,calc((100%-1120px)/2))]',
-    { 'project-showcase-page section-divider': standalone },
+    { 'project-showcase-page section-divider pt-32': standalone },
   ]}
   id="portfolio"
   aria-label="Nosso portfólio"
 >
-  {standalone && <SectionLinks currentPage="portifolios" />}
   <header class="project-heading mx-auto mb-12 max-w-160 text-center">
     <p class="eyebrow">NOSSO PORTFÓLIO</p>
     <Heading>Nossas soluções</Heading>
